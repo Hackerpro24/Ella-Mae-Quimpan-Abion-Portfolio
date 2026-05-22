@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abion Ella Mae Q. | Professional Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight-purple: #2d1b4e;
+            --royal-plum: #5b3294;
+            --soft-lavender: #f4f0f9;
+            --muted-gold: #b08d4a;
+            --text-dark: #1a1a1a;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden; /* Prevents side-scrolling on mobile */
+        }
+
+        /* --- Header Section --- */
+        header {
+            text-align: center;
+            padding: 40px 15px 20px 15px;
+        }
+
+        .site-title-container {
+            min-height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .site-title, .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--midnight-purple);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .site-title { font-size: clamp(1.4rem, 6vw, 2.8rem); }
+        .section-title { font-size: clamp(1.5rem, 5vw, 2rem); margin-bottom: 25px; min-height: 40px;}
+
+        /* Star Cursor Effect */
+        .typing::after {
+            content: '✦';
+            margin-left: 8px;
+            color: var(--muted-gold);
+            animation: rotateStar 1s infinite linear;
+            display: inline-block;
+        }
+
+        @keyframes rotateStar {
+            from { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.3); }
+            to { transform: rotate(360deg) scale(1); }
+        }
+
+        /* --- Navigation Container --- */
+        .nav-container {
+            text-align: center;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+
+        nav {
+            display: inline-block;
+            background: var(--soft-lavender);
+            border: 1px solid rgba(91, 50, 148, 0.2);
+            border-radius: 8px;
+            padding: 10px 20px;
+            max-width: 95%;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap; /* Allows links to wrap on small phones */
+            justify-content: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--midnight-purple);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--royal-plum);
+        }
+
+        /* --- Content Sections --- */
+        section {
+            padding: 60px 5%; /* Mobile-first padding */
+            scroll-margin-top: 20px;
+        }
+
+        /* Tablet & Desktop Padding Adjustment */
+        @media (min-width: 768px) {
+            section { padding: 80px 10%; }
+        }
+        @media (min-width: 1024px) {
+            section { padding: 100px 15%; }
+        }
+
+        .philosophy-card {
+            border-left: 4px solid var(--midnight-purple);
+            padding: 25px;
+            background: #faf8ff;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            color: var(--royal-plum);
+            font-style: italic;
+        }
+
+        .edu-box {
+            background: var(--midnight-purple);
+            color: white;
+            padding: 30px;
+            border-radius: 4px;
+        }
+
+        .honor {
+            color: var(--muted-gold);
+            font-weight: 700;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Expertise Grid */
+        .expertise-grid {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px;
+        }
+
+        footer {
+            background: var(--soft-lavender);
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        footer p {
+            word-wrap: break-word; /* Prevents long emails from breaking layout */
+        }
+
+        /* Adjustments for very small screens (iPhone SE, etc) */
+        @media (max-width: 380px) {
+            .nav-links { gap: 10px; }
+            .nav-links a { font-size: 0.7rem; }
+            .edu-box { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="site-title-container">
+            <h1 id="main-header" class="site-title typing"></h1>
+        </div>
+        <div class="nav-container">
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about" onclick="triggerTypeEffect('about-title', 'Teaching English')">Philosophy</a></li>
+                    <li><a href="#education" onclick="triggerTypeEffect('edu-title', 'Academic Credentials')">Education</a></li>
+                    <li><a href="#expertise" onclick="triggerTypeEffect('skills-title', 'Professional Expertise')">Expertise</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="about">
+        <h3 id="about-title" class="section-title">Teaching English</h3>
+        <div class="philosophy-card">
+            "My philosophy is rooted in the belief that English mastery is the key to global opportunity. I am committed to fostering communicative competence and critical thinking, ensuring students can articulate their voices with confidence and precision."
+        </div>
+    </section>
+
+    <section id="education" style="background: #fdfdfd;">
+        <h3 id="edu-title" class="section-title">Academic Credentials</h3>
+        <div class="edu-box">
+            <span class="honor">CUM LAUDE GRADUATE</span>
+            <h2 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(1.4rem, 5vw, 1.8rem);">Bicol University</h2>
+            <p>Bachelor of Secondary Education Major in English</p>
+            <p style="opacity: 0.7; font-size: 0.9rem;">College of Education | Legazpi City</p>
+        </div>
+    </section>
+
+    <section id="expertise">
+        <h3 id="skills-title" class="section-title">Professional Expertise</h3>
+        <div class="expertise-grid">
+            <div style="padding: 20px; border-bottom: 1px solid #eee;">
+                <h4 style="color: var(--royal-plum);">Language Pedagogy</h4>
+                <p>Innovative teaching methods for ESL/EFL learners.</p>
+            </div>
+            <div style="padding: 20px; border-bottom: 1px solid #eee;">
+                <h4 style="color: var(--royal-plum);">Literary Analysis</h4>
+                <p>Interpretation of world and contemporary literatures.</p>
+            </div>
+            <div style="padding: 20px; border-bottom: 1px solid #eee;">
+                <h4 style="color: var(--royal-plum);">Curriculum Dev</h4>
+                <p>Designing student-centered learning modules.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>Email for Professional Collaboration:</p>
+        <p style="font-size: clamp(1rem, 4vw, 1.2rem); color: var(--midnight-purple); font-weight: 600; margin: 10px 0;">ellamae.abion@email.com</p>
+        <p>&copy; 2026 Abion Ella Mae Q. | Portfolio</p>
+    </footer>
+
+    <script>
+        // --- Core Typewriter Logic ---
+        function typeEffect(elementId, text, speed = 80) {
+            const element = document.getElementById(elementId);
+            if(!element) return;
+            element.innerHTML = ""; 
+            element.classList.add('typing'); 
+            
+            let i = 0;
+            function typing() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, speed);
+                } else {
+                    setTimeout(() => {
+                        element.classList.remove('typing');
+                    }, 2000);
+                }
+            }
+            typing();
+        }
+
+        function triggerTypeEffect(id, text) {
+            setTimeout(() => {
+                typeEffect(id, text, 50);
+            }, 500);
+        }
+
+        const mainHeaderText = "Abion Ella Mae Q. — Portfolio";
+        function startMainHeader() {
+            typeEffect("main-header", mainHeaderText, 100);
+        }
+
+        startMainHeader();
+        setInterval(startMainHeader, 10000);
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
